@@ -1,0 +1,345 @@
+/* --- FONTS --- */
+@font-face {
+  font-family: 'Unbounded';
+  src: url('fonts2/Montserrat,Unbounded/Unbounded/Unbounded-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Antonio';
+  src: url('fonts3/Antonio/Antonio-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Glacial Indifference';
+  src: url('fonts4/glacial-indifference/GlacialIndifference-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+    --accent-main: #d3af74;
+    --accent-glow: rgba(211, 175, 116, 0.4);
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #000;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  height: auto;
+}
+
+/* --- MOOD CONTROLLER STYLES --- */
+.landing-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 30px 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    pointer-events: none; 
+}
+
+.nav-mood-controller {
+    pointer-events: auto; 
+    display: flex;
+    gap: 15px;
+    transform-origin: top center; 
+    transition: none !important;
+}
+
+.home-content {
+    transform-origin: center center; 
+    transition: none !important;
+    will-change: transform, opacity;
+}
+
+.mood-dot {
+    width: 16px; 
+    height: 16px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.mood-dot.active-dot {
+    border: 2px solid #ffffff !important; 
+    transform: scale(1.1); 
+}
+
+/* --- UPDATED TOOLTIP --- */
+.mood-dot::after {
+    content: attr(data-name);
+    position: absolute;
+    top: calc(100% + 15px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    
+    /* Dynamic Color Logic */
+    background: var(--accent-main);
+    color: #000000;
+    filter: brightness(1.1); 
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-family: 'Norwester', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.mood-dot::before {
+    border-color: transparent transparent var(--accent-main) transparent;
+}
+
+/* --- ACTIVE DOT BORDER --- */
+.mood-dot.active-dot {
+    border: 2px solid #ffffff;
+    transform: scale(1.2);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+/* --- HOVER EFFECTS --- */
+.mood-dot:hover::after,
+.mood-dot:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.mood-dot:hover {
+    transform: scale(1.3);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Specific button colors */
+.mood-dot[data-color="#FFFFFF"] { background-color: #FFFFFF !important; }
+.mood-dot[data-color="#a3144e"] { background-color: #a3144e !important; }
+.mood-dot[data-color="#0190ba"] { background-color: #0190ba !important; }
+.mood-dot[data-color="#1DB954"] { background-color: #1DB954 !important; }
+.mood-dot[data-color="#efe897"] { background-color: #efe897 !important; }
+
+
+/* --- CINEMATIC INDEX PAGE --- */
+html {
+    scroll-behavior: smooth;
+    background-color: #000;
+}
+
+body {
+    background-color: #000;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* --- THE RABBIT HOLE WRAPPER --- */
+#portal-container {
+    transform-origin: center center;
+    will-change: transform, opacity;
+    width: 100%;
+    height: 100vh;
+}
+
+.portal-dive {
+    transform: scale(12); 
+    filter: blur(10px) brightness(1.5);
+    opacity: 0;
+    transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1), 
+                opacity 0.8s ease-in;
+}
+
+.home-page {
+    background: #000; 
+    width: 100%;
+    height: 100vh; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; 
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+}
+
+/* --- VIDEO --- */
+.video-container {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100vw; 
+    height: 100vh; 
+    z-index: -2;
+    margin: 0;
+    padding: 0;
+}
+
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1.05); 
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    filter: brightness(0.8) contrast(1) blur(5px) sepia(0.3);
+    z-index: -2;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(20, 15, 0, 0.4), rgba(20, 15, 0, 0.4)),
+                radial-gradient(circle at center, rgba(255, 200, 0, 0.05) 0%, rgba(0,0,0,1) 90%);
+    z-index: -1;
+}
+
+.home-screen {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; 
+    align-items: center;
+    padding-top: 170px; 
+    padding-left: 20px;
+    padding-right: 20px;
+    box-sizing: border-box;
+}
+
+.home-content h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3.2rem, 10vw, 10rem);
+    line-height: 0.9;
+    margin: 0 0 clamp(10px, 2vh, 20px) 0;
+    background: linear-gradient(to bottom, #FFFFFF 0%, var(--accent-main) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 15px var(--accent-glow), 0 0 40px var(--accent-glow);
+    animation: smoothLogoReveal 3.5s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+    will-change: transform, opacity, filter;
+    opacity: 0;
+}
+
+/* --- Text Reveal Animation --- */
+@keyframes smoothLogoReveal {
+    0% {
+        opacity: 0;
+        filter: blur(20px) brightness(2);
+        transform: scale(1.1);
+        letter-spacing: 0.15em;
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0px) brightness(1);
+        transform: scale(1);
+        letter-spacing: normal;
+    }
+}
+
+.home-subtitle, .home-tagline {
+    font-family: 'Antonio', sans-serif;
+    text-transform: uppercase;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.95); 
+    text-shadow: 0 0 5px var(--accent-main), 0 0 50px var(--accent-glow); 
+    
+    opacity: 0;
+    transform: translateY(20px);
+    /* Cubic-bezier makes the fade-in slow down as it reaches its final position */
+    animation: smoothDrift 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: 2.8s;
+}
+
+.home-subtitle {
+    font-size: clamp(1rem, 2.5vw, 2.8rem);
+    letter-spacing: clamp(10px, 3vw, 30px);
+    text-indent: clamp(10px, 3vw, 30px);
+    margin-bottom: 20px;
+}
+
+.home-tagline {
+    font-size: clamp(0.7rem, 1.2vw, 1.5rem);
+    letter-spacing: clamp(2px, 0.5vw, 5px);
+    margin-bottom: 40px;
+}
+
+@keyframes smoothDrift {
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* --- ENTER BUTTON --- */
+.enter-button {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(15px);
+    animation: smoothDrift 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: 3.4s;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                opacity 0.6s ease;
+}
+
+.btn-text {
+    font-family: 'Antonio', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 6px;
+    color: #fff;
+    margin-bottom: 8px;
+    transition: letter-spacing 0.4s ease, color 0.4s ease;
+}
+
+.btn-line {
+    width: 40px;
+    height: 1px;
+    background: #fff;
+    box-shadow: 0 0 10px var(--accent-glow);
+    transition: width 0.4s ease, background 0.4s ease;
+}
+
+.enter-button:hover {
+    transform: translateY(-5px);
+}
+
+.enter-button:hover .btn-text {
+    letter-spacing: 10px;
+    color: var(--accent-glow);
+}
+
+.enter-button:hover .btn-line {
+    width: 80px;
+    background: var(--accent-glow);
+}
+
+@keyframes fadeInIntro {
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Links to your specific styling for the nav and responsive breakpoints -->
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="responsiveness.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar reveal-nav" id="mainNav">
+
+        <!-- MOOD CONTROLLER: Allows users to change the site's "vibe" -->
+        <div class="nav-mood-controller">
+            <div class="mood-dot" data-color="#FFFFFF" data-name="Normal" onclick="setGlobalMood('#FFFFFF', 'Normal')"></div>
+            <div class="mood-dot" data-color="#a3144e" data-name="Inspired" onclick="setGlobalMood('#a3144e', 'Inspired')"></div>
+            <div class="mood-dot" data-color="#0190ba" data-name="Melancholy" onclick="setGlobalMood('#0190ba', 'Melancholy')"></div>
+            <div class="mood-dot" data-color="#00A36C" data-name="Focused" onclick="setGlobalMood('#1DB954', 'Focused')"></div>
+            <div class="mood-dot" data-color="#efe897" data-name="Calm" onclick="setGlobalMood('#efe897', 'Calm')"></div>
+        </div>
+
+
+        <!-- NAVIGATION LINKS: Standard anchor links for section jumping -->
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#album">Albums</a></li>
+            <li><a href="#artist">Artists</a></li>
+            <li><a href="#about">About Me</a></li>
+        </ul>
+    </nav>
+</header>
+
+<script>
+
+    // NAVBAR ENTRANCE
+    setTimeout(() => {
+        const nav = document.getElementById('mainNav');
+        if (nav) nav.classList.add('active');
+    }, 100);
+
+
+    //NAVIGATION CLICK LOGIC
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+
+            // FREEZE CLICKS: Temporarily stop all clicks on the page
+            document.body.style.pointerEvents = 'none';
+
+            // COOL DOWN: Wait 300ms before allowing clicks again
+            setTimeout(() => {
+                document.body.style.pointerEvents = 'auto';
+            }, 300);
+        });
+    });
+
+</script>
+
+</body>
+</html>

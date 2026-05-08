@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Between The Tracks</title>
+
+    <!-- Linking CSS files for the main layout and mobile scaling -->
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="responsiveness.css">
+
+    <!-- FontAwesome: Used for icons (like play, pause, and social media) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP: A library used for smooth, professional animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Scripts for theme colors and home page functionality -->
+    <script src="theme.js" defer></script>
+    <script src="home.js" defer></script>
+    
+</head>
+
+<body>
+
+    <!-- This script fetches "navbar.html" and injects it here. -->
+    <header id="navbar">
+        <script>
+            fetch("navbar.html")
+                .then(res => res.text())
+                .then(data => {
+                    const navHeader = document.getElementById("navbar");
+                    navHeader.innerHTML = data;
+                    const navElement = navHeader.querySelector('.navbar');
+                    if (navElement) navElement.classList.add('active');
+                });
+        </script>
+    </header>
+
+<!-- CURRENTLY SECTION: The main dashboard area of the home page -->
+<section id="home" class="currently-section">
+    <div class="reveal-wrapper">
+        <div class="dashboard-wrapper">
+            
+            <!-- Side Label: The vertical "CUR-REN-TLY" text on the left -->
+            <div class="side-label-stacked">
+                <span>CUR</span><span>REN</span><span>TLY</span>
+            </div>
+
+            <!-- Stats Container: Holds the three main cards (Spotify, Daily Mix, Profile) -->
+            <div class="stats-stack-container">
+                
+                <!-- CARD 1: Spotify Link -->
+                <div class="stat-card card-1">
+                    <div class="card-bg-photo"></div>
+                    <div class="card-top-bar">
+                        <div class="dot" style="background: #1DB954;"></div>
+                        <span>Spotify Profile</span>
+                    </div>
+
+                    <div class="card-main-content">
+                        <div class="icon-box">
+                            <img src="icons/spotify.png" alt="Spotify" class="card-png">
+                        </div>
+
+                        <div class="card-text-group">
+                            <h3>Vibe</h3>
+                            <p>Visit my Spotify profile to explore and discover more about my music taste</p>
+                            <a href="https://open.spotify.com/user/yhmpuik9k9kicdeiv57a6jxtq?si=c17766fa7f6343bc" target="_blank" class="spotify-btn">
+                                <span>Open My Spotify</span>
+                                <div class="btn-arrow">→</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2: Music Stats (Genre, Current Obsession, etc.) -->
+                <div class="stat-card card-2">
+                    <div class="card-top-bar">
+                        <div class="dot" style="background: #7e1783;"></div>
+                        <span>Daily Mix</span>
+                    </div>
+
+                    <div class="card-main-content stats-report">
+                        <div class="top-focus">
+                            <h3>TOP MIXES</h3>
+                        </div>
+                        
+                        <div class="report-details">
+                            <div class="detail-item">
+                                <span class="label">GENRE</span>
+                                <span class="value">POP</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">CURRENT OBSESSION</span>
+                                <span class="value">BEYONCE</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">ON REPEAT</span>
+                                <span class="value">"SHUT IT DOWN"</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mix-grid">
+                        <img src="image/mix1.png" alt="Mix 1">
+                        <img src="image/mix2.png" alt="Mix 2">
+                        <img src="image/mix3.png" alt="Mix 3">
+                        <img src="image/mix4.png" alt="Mix 4">
+                        <img src="image/mix5.png" alt="Mix 5">
+                        <img src="image/mix6.png" alt="Mix 6">
+                    </div>
+                </div>
+
+                <!-- CARD 3: Personal Profile -->
+                <div class="stat-card profile-card">
+                    <div class="card-top-bar">
+                        <div class="dot" style="background: #00d2ff;"></div>
+                        <span>Tiara's Profile</span>
+                    </div>
+
+                    <div class="profile-content">
+                        <div class="profile-header">
+                            <div class="pfp-container">
+                                <img src="image/Tiara.png" alt="Tiara" class="pfp">
+                                <div class="verified-badge">
+                                    <svg viewBox="0 0 24 24" fill="#00d2ff" width="18" height="18">
+                                        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1.9 14.7L6.3 12.9l1.4-1.4 2.4 2.4 5.6-5.6 1.4 1.4-7 7z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="profile-info">
+                                <span class="verified-text">Verified Student</span>
+                                <h2 class="profile-name">TIARA</h2>
+                            </div>
+                        </div>
+
+                        <div class="profile-stats">
+                            <div class="stat-box">
+                                <span class="stat-num">12</span>
+                                <span class="stat-label">ALBUMS</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-num">7</span>
+                                <span class="stat-label">TOP GENRES</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-num">11</span>
+                                <span class="stat-label">ARTISTS</span>
+                            </div>
+                        </div>
+
+                        <!-- Link to the full 'About' section -->
+                        <a href="home.html#about" class="about-btn">
+                            <span>SEE FULL ABOUT ME</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </div> 
+            </div> 
+        </div> 
+    </div> 
+</section>
+
+
+
+<section class="stats-bridge">
+    <video autoplay muted loop playsinline class="bridge-video-bg">
+        <source src="video/stats-bg.mp4" type="video/mp4">
+    </video>
+
+    <h2 class="bridge-title">TOP GENRES</h2>
+
+    <div class="bar-graph-container" id="glowGrid">
+
+        <div class="glow-container">
+            <div class="bar-column glow-pop" style="--bar-height: 88%;">
+                <div class="bar-content">
+                    <span class="bar-percent">88%</span>
+                    <span class="bar-label">R&B</span>
+                </div>
+                <div class="glow-effect"></div>
+            </div>
+        </div>
+
+        <div class="glow-container">
+            <div class="bar-column glow-rap" style="--bar-height: 72%;">
+                <div class="bar-content">
+                    <span class="bar-percent">72%</span>
+                    <span class="bar-label">RAP</span>
+                </div>
+                <div class="glow-effect"></div>
+            </div>
+        </div>
+
+        <div class="glow-container">
+            <div class="bar-column glow-rnb" style="--bar-height: 95%;">
+                <div class="bar-content">
+                    <span class="bar-percent">95%</span>
+                    <span class="bar-label">POP</span>
+                </div>
+                <div class="glow-effect"></div>
+            </div>
+        </div>
+
+        <div class="glow-container">
+            <div class="bar-column glow-soft" style="--bar-height: 35%;">
+                <div class="bar-content">
+                    <span class="bar-percent">35%</span>
+                    <span class="bar-label">ART POP</span>
+                </div>
+                <div class="glow-effect"></div>
+            </div>
+        </div>
+
+        <div class="glow-container">
+            <div class="bar-column glow-art" style="--bar-height: 48%;">
+                <div class="bar-content">
+                    <span class="bar-percent">48%</span>
+                    <span class="bar-label">SOFT POP</span>
+                </div>
+                <div class="glow-effect"></div>
+            </div>
+        </div>
+
+        <div class="glow-container">
+            <div class="bar-column glow-opm" style="--bar-height: 58%;">
+                <div class="bar-content">
+                    <span class="bar-percent">70%</span>
+                    <span class="bar-label">OPM</span>
+                </div>
+                <div class="glow-effect"></div>
+            </div>
+        </div>
+
+        <div class="glow-container">
+            <div class="bar-column glow-ppop" style="--bar-height: 25%;">
+                <div class="bar-content">
+                    <span class="bar-percent">25%</span>
+                    <span class="bar-label">P-POP</span>
+                </div>
+                <div class="glow-effect"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ALBUM SECTION: This creates the virtual record shelf display -->
+<section id="album" class="album-page">
+
+    <!-- Top decorative wood piece -->
+    <div class="wood-plank top-cap"></div>
+    <div class="shelf-wrapper">
+        <div class="shelf">
+            <div class="marquee-content">
+
+                <!-- SHELF 1: The first row of scrolling albums -->
+                <div class="album-set">
+                    <div class="album-item"><img src="image/self-titled.jpg" class="spine" data-album-id="self-titled" data-cover="image/self-titled-box.jpg" data-title="Beyoncé" data-artist="Beyoncé"></div>
+                    <div class="album-item"><img src="image/anti.jpg" class="spine" data-album-id="anti" data-cover="image/anti-box.jpg" data-title="ANTI" data-artist="Rihanna"></div>
+                    <div class="album-item"><img src="image/lemonade.jpg" class="spine" data-album-id="lemonade" data-cover="image/lemonade-box.jpg" data-title="Lemonade" data-artist="Beyoncé"></div>
+                    <div class="album-item"><img src="image/cowboy.jpg" class="spine" data-album-id="cowboy" data-cover="image/cowboy-box.jpg" data-title="Cowboy Carter" data-artist="Beyoncé"></div>
+                    <div class="album-item"><img src="image/silk.jpg" class="spine" data-album-id="silk" data-cover="image/silk-box.jpg" data-title="Silk Sonic" data-artist="Bruno Mars, Anderson .Paak, Silk Sonic"></div>
+                    <div class="album-item"><img src="image/dawn.jpg" class="spine" data-album-id="dawn" data-cover="image/dawn-box.jpg" data-title="Dawn FM" data-artist="The Weeknd"></div>
+                    <div class="album-item"><img src="image/after.jpg" class="spine" data-album-id="after" data-cover="image/after-box.jpg" data-title="After Hours" data-artist="The Weeknd"></div>
+                    <div class="album-item"><img src="image/planet.jpg" class="spine" data-album-id="planet" data-cover="image/planet-box.jpg" data-title="Planet Her" data-artist="Doja Cat"></div>
+                </div>
+            </div>
+
+            <!-- Wood divider between shelves -->
+            <div class="wood-plank"></div>
+        </div>
+
+        <div class="shelf">
+            <div class="marquee-content">
+
+                <!-- SHELF 2: The second row of scrolling albums -->
+                <div class="album-set">
+                    <div class="album-item"><img src="image/renaissance.jpg" class="spine" data-album-id="renaissance" data-cover="image/renaissance-box.jpg" data-title="Renaissance" data-artist="Beyoncé"></div>
+                    <div class="album-item"><img src="image/tunnel.jpg" class="spine" data-album-id="tunnel" data-cover="image/tunnel-box.jpg" data-title="Did You Know That There's a Tunnel Under Ocean Blvd" data-artist="Lana Del Rey"></div>
+                    <div class="album-item"><img src="image/certified.jpg" class="spine" data-album-id="certified" data-cover="image/certified-box.jpg" data-title="Certified Lover Boy" data-artist="Drake"></div>
+                    <div class="album-item"><img src="image/NFR-box.jpg" class="spine" data-album-id="norman" data-cover="image/NFR.jpg" data-title="Norman Fucking Rockwell" data-artist="Lana Del Rey"></div>
+                    <div class="album-item"><img src="image/starboy.jpg" class="spine" data-album-id="starboy" data-cover="image/starboy-box.jpg" data-title="Starboy" data-artist="The Weeknd"></div>
+                    <div class="album-item"><img src="image/midnight.jpg" class="spine" data-album-id="midnight" data-cover="image/midnight-box.jpg" data-title="Midnights" data-artist="Taylor Swift"></div>
+                    <div class="album-item"><img src="image/hit.jpg" class="spine" data-album-id="hit" data-cover="image/hit-box.jpg" data-title="Hit Me Hard and Soft" data-artist="Billie Eilish"></div>
+                    <div class="album-item"><img src="image/sour.jpg" class="spine" data-album-id="sour" data-cover="image/sour-box.jpg" data-title="Sour" data-artist="Olivia Rodrigo"></div>
+            </div>
+        </div>
+
+        <!-- Bottom decorative wood piece -->
+        <div class="wood-plank bottom-cap"></div>
+    </div>
+</section>
+
+<!-- MODAL OVERLAY: Appears when an album is selected -->
+<section id="album-modal" class="modal-overlay">
+    <div class="modal-content">
+        <button class="close-btn">&times;</button>
+        
+        <!-- Hero Section: Cover Art and Title -->
+        <div class="modal-hero">
+            <div class="hero-img-container">
+                <div class="vinyl-record"></div>
+                <img id="modal-image" src="" alt="Album Cover">
+            </div>
+            <div class="hero-text">
+                <h2 id="modal-title"></h2>
+                <h4 id="modal-artist"></h4>
+                <p id="modal-description"></p>
+            </div>
+        </div>
+
+        <!-- Bento Grid: Organized information and controls -->
+        <div class="modal-bento-grid">
+
+            <!-- Favorite Tracks -->
+            <div class="bento-item tracklist-box">
+                <span class="bento-label">❤️ My Favorite Tracks</span>
+                <ul id="modal-tracklist"></ul>
+            </div>
+
+            <!-- Stats & Music Player -->
+            <div class="stats-column">
+                <div class="bento-item stats-box">
+                    <div class="stat-row">
+                        <span class="label">RELEASED</span>
+                        <span id="modal-year" class="value"></span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="label">LABEL</span>
+                        <span id="modal-label" class="value"></span>
+                    </div>
+                </div>
+
+                <!-- Custom Audio Player UI -->
+                <div class="bento-item action-box now-playing-bento">
+                    <div class="np-horizontal-player">
+                        <div class="np-main-cover-wrapper">
+                            <img src="default-cover.png" id="np-cover" class="np-large-cover">
+                        </div>
+
+                        <div class="np-controls-content">
+                            <div class="np-text-group">
+                                <span id="np-name" class="np-primary-name">Select a track</span>
+                                <span id="np-artist" class="np-secondary-artist">to preview</span>
+                            </div>
+
+                            <!-- Progress Bar -->
+                            <div class="np-progress-container">
+                                <span class="np-time">0:00</span>
+                                <div class="np-progress-bar">
+                                    <div id="np-progress-fill" class="np-progress-fill" style="width: 0%;"></div>
+                                </div>
+                                <span class="np-time" id="np-duration">0:30</span>
+                            </div>
+
+                            <!-- Playback Buttons -->
+                            <div class="np-playback-row">
+                                <button class="np-icon-btn" id="np-prev">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+                                    </svg>
+                                </button>
+                                <button class="np-play-pause-btn" id="np-master-play">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg>
+                                </button>
+                                <button class="np-icon-btn" id="np-next">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M6 18l8.5-6L6 6zm9-12v12h2V6z" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <!-- Volume Slider -->
+                            <div class="np-volume-row">
+                                <div class="mini-vol-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M7 9v6h4l5 5V4l-5 5H7z" />
+                                    </svg>
+                                </div>
+                                <input type="range" id="np-volume-slider" class="mini-volume-slider" min="0" max="1" step="0.01" value="0.8">
+                                <div class="mini-vol-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M3 9v6h4l5 5V4l-5 5H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stream Button-->
+                    <a id="modal-album-link" href="#" target="_blank" style="text-decoration: none; width: 100%;">
+                        <button class="play-action-btn">Stream Full Album</button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Description/Lore -->
+            <div class="bento-item backstory-box">
+                <span class="bento-label">Behind the Album</span>
+                <div class="backstory-layout">
+                    <p id="modal-backstory"></p>
+                </div>
+            </div>
+
+            <div class="bento-item video-box" style="display: none;">
+                <span class="bento-label">Album Trailer</span>
+                <div class="video-wrapper">
+                    <video id="modal-video" controls playsinline controlsList="nodownload"></video>
+                </div>
+                <p id="modal-video-copyright" class="video-copyright-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Engine -->
+    <audio id="audio-engine" preload="metadata"></audio>
+</section>
+
+<!-- ARTIST GALLERY: A vertical stack of interactive artist profiles -->
+<section id="artist" class="artist-stack-container">
+
+    <!-- Beyoncé Card -->
+    <div class="artist-card" id="artist-1" data-artist-id="beyonce">
+        <div class="artist-content">
+            <img src="image/beyonce.png" alt="Beyoncé">
+            <div class="artist-info">
+                <h2>Beyoncé</h2>
+                
+                <!-- This button triggers the modal  -->
+                <button class="artist-modal-btn">Into Her World</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- The Weeknd Card -->
+    <div class="artist-card" id="artist-2" data-artist-id="weeknd">
+        <div class="artist-content">
+            <img src="image/weeknd.png" alt="The Weeknd">
+            <div class="artist-info">
+                <h2>The Weeknd</h2>
+                <button class="artist-modal-btn">Into His World</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rihanna Card -->
+    <div class="artist-card" id="artist-3" data-artist-id="rihanna">
+        <div class="artist-content">
+            <img src="image/rihanna.png" alt="Rihanna">
+            <div class="artist-info">
+                <h2>Rihanna</h2>
+                <button class="artist-modal-btn">Into Her World</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drake Card -->
+    <div class="artist-card" id="artist-4" data-artist-id="drake">
+        <div class="artist-content">
+            <img src="image/drake.png" alt="Drake">
+            <div class="artist-info">
+                <h2>Drake</h2>
+                <button class="artist-modal-btn">Into His World</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Taylor Swift Card -->
+    <div class="artist-card" id="artist-5" data-artist-id="taylor">
+        <div class="artist-content">
+            <img src="image/taylor.png" alt="Taylor Swift">
+            <div class="artist-info">
+                <h2>Taylor Swift</h2>
+                <button class="artist-modal-btn">Into Her World</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doja Cat Card -->
+    <div class="artist-card" id="artist-6" data-artist-id="doja">
+        <div class="artist-content">
+            <img src="image/doja.png" alt="Doja Cat">
+            <div class="artist-info">
+                <h2>Doja Cat</h2>
+                <button class="artist-modal-btn">Into Her World</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lana Del Rey Card -->
+    <div class="artist-card" id="artist-7" data-artist-id="lana">
+        <div class="artist-content">
+            <img src="image/lana.png" alt="Lana Del Rey">
+            <div class="artist-info">
+                <h2>Lana Del Rey</h2>
+                <button class="artist-modal-btn">Into Her World</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lorde Card -->
+    <div class="artist-card" id="artist-8" data-artist-id="lorde">
+        <div class="artist-content">
+            <img src="image/lorde.png" alt="Lorde">
+            <div class="artist-info">
+                <h2>Lorde</h2>
+                <button class="artist-modal-btn">Into Her World</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bad Bunny Card -->
+    <div class="artist-card" id="artist-9" data-artist-id="bunny">
+        <div class="artist-content">
+            <img src="image/bunny.png" alt="Bad Bunny">
+            <div class="artist-info">
+                <h2>Bad Bunny</h2>
+                <button class="artist-modal-btn">Into His World</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chris Brown Card -->
+    <div class="artist-card" id="artist-10" data-artist-id="chris">
+        <div class="artist-content">
+            <img src="image/chris.png" alt="Chris Brown">
+            <div class="artist-info">
+                <h2>Chris Brown</h2>
+                <button class="artist-modal-btn">Into His World</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Michael Jackson Card -->
+    <div class="artist-card" id="artist-11" data-artist-id="mj">
+        <div class="artist-content">
+            <img src="image/mj.png" alt="Michael Jackson">
+            <div class="artist-info">
+                <h2>Michael Jackson</h2>
+                <button class="artist-modal-btn">Into His World</button>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- ARTIST MODAL: A cinematic, multi-tabbed overlay for detailed artist profiles -->
+<section id="artist-modal" class="modal-overlay">
+    <div class="modal-content cinematic-layout">
+        <button class="close-btn" id="close-artist-modal">&times;</button>
+
+        <!-- SIDEBAR: Contains the branding and the navigation menu for switching views -->
+        <aside class="modal-sidebar">
+            <div class="sidebar-brand">Between The Tracks</div>
+            <nav class="vertical-menu">
+
+                <!-- data-tab attributes -->
+                <span class="active-tab" data-tab="discography">BIOGRAPHIC</span>
+                <span class="inactive" data-tab="fan-story">WHY THIS ARTIST?</span>
+                <span class="inactive" data-tab="gallery">GALLERY</span>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT AREA: Displays the actual data based on the selected tab -->
+        <div class="artist-modal-main">
+            <div class="content-layer">
+
+                <!-- Large stylized header for the artist's name -->
+                <h1 id="modal-artist-name" class="artist-header-name"></h1>
+                <div class="story-container">
+                    
+                    <!-- Scrollable area to ensure long bios don't break the layout -->
+                    <div class="scrollable-content">
+
+                        <!-- TAB 1: Biographic/Story View -->
+                        <div id="discography-tab" class="tab-content active">
+                            <h4 class="sub-heading">THE <br> STORY</h4>
+                            <p id="modal-artist-bio" class="main-bio"></p>
+                        </div>
+
+                        <!-- TAB 2: Personal Influence/Fan Story View -->
+                        <div id="fan-story-tab" class="tab-content">
+                            <h4 class="sub-heading">THE <br> INFLUENCE</h4>
+                            <div class="vertical-divider"></div>
+                            <p id="modal-favorite-reason" class="personal-note"></p>
+                        </div>
+
+                        <!-- TAB 3: Visual Gallery View -->
+                        <div id="gallery-tab" class="tab-content">
+                            <h4 class="sub-heading">STILL FRAMES</h4>
+                            <div class="gallery-grid" id="modal-gallery"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- BACKGROUND LAYER: Used for a large, blurred or high-impact artist portrait -->
+            <div class="image-layer" id="modal-artist-bg"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT SECTION: A split-layout introduction to the author -->
+<section id="about" class="about-me-split">
+    <div class="backstory-content">
+
+        <!-- SPATIAL CONTAINER: Holds the floating/interactive profile card -->
+        <div class="spatial-container">
+            <div class="spatial-card" id="profileCard">
+                <div class="card-bg"></div>
+                <div class="card-content">
+                    <div class="profile-pic-wrapper">
+                        <img src="image/Tiara.png" alt="Tiara">
+                    </div>
+                    <h1 class="card-name">Tiara Joy V. Terrenal</h1>
+                    <p class="card-role">Computer Engineer</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="story-title">Get To <br> Know Tiara</h2>
+
+        <!-- STORY SECTION: The narrative part of the biography -->
+        <div class="story-body">
+            <p>
+                Hi, I’m Tiara — and this blog is basically my music diary. 
+                I created this space to share the sounds that shape my moods, 
+                my memories, and my everyday life. If you’ve ever had a song 
+                that felt like it truly understood you, then you’re in the right place. 
+                Since I was a child, music has always been more than just something 
+                I listen to—it became a part of who I am. 
+            </p>
+            <p>
+                I grew up surrounded by songs that filled quiet moments, made memories 
+                feel stronger, and turned ordinary days into something meaningful. 
+                As I grew older, music became my comfort, my escape, and a constant 
+                companion through every phase of my life. Music isn’t just something 
+                I hear—it’s something I create. 
+            </p>
+            <p>
+                I play instruments like the guitar and violin, and I also love to sing, 
+                allowing me to express emotions in ways words sometimes cannot. 
+                Whether I’m playing, singing, or simply listening, music has always 
+                been there for me, helping me understand myself a little more each day. 
+            </p>
+            <p>
+                This blog is where I share that connection—my favorite songs, albums, 
+                and artists, along with the feelings and stories behind them. More than 
+                anything, this is a space where emotions, memories, and melodies come together. 
+            </p>
+
+            <p class="highlight-text">
+                This is more than a blog—it’s my story, told through music, where feelings turn into melodies and memories live in every song.
+            </p>
+        </div>
+    </div>
+</section>
+
+</body>
+
+<!-- FOOTER: The final section providing navigation, socials, and site status -->
+<footer class="modern-footer">
+
+    <div class="footer-container">
+
+        <!-- GRID LAYOUT: Splits the footer into a branding side and a link/social side -->
+        <div class="footer-grid">
+            <div class="footer-left">
+                <h2 class="footer-title">Let’s <br>Connect<span>.</span></h2>
+                <p class="footer-tagline">Tiara Joy V. Terrenal — <br> Computer Engineering Student</p>
+            </div>
+
+            <div class="footer-right">
+
+                <!-- Navigation Column -->
+                <div class="footer-column">
+                    <h4>Navigation</h4>
+                    <a href="home.html#home">Home</a>
+                    <a href="home.html#album">Albums</a>
+                    <a href="home.html#artist">Artists</a>
+                    <a href="home.html#about">About Me</a>
+                </div>
+
+                <!-- Social Media Column -->
+                <div class="footer-column">
+                    <h4>Socials</h4>
+                    <div class="social-icons-grid">
+                        <a href="https://www.facebook.com/tiara.terrenal" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/tiara_terrenal/" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@tee_yuh_ruh?lang=en" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://open.spotify.com/user/yhmpuik9k9kicdeiv57a6jxtq?si=c17766fa7f6343bc" class="social-icon"><i class="fab fa-spotify"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-legal">
+            <div class="status-indicator">
+                <span class="dot"></span> Currently Listening: <i id="current-track-display">Playing...</i>
+            </div>
+
+            <!-- FOOTER LEGAL: Bottom bar for status indicators and copyright -->
+            <p>© 2026 Between The Tracks. All Rights Reserved.</p>
+
+            <!-- Quick navigation to return to the top of the landing page -->
+            <a href="home.html#home" class="back-to-top">Back to top ↑</a>
+        </div>
+    </div>
+</footer>
+
+
+</html>

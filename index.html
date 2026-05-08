@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Between The Tracks</title>
+
+    <!-- Linking the CSS files for layout, design, and mobile scaling -->
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="responsiveness.css">
+
+    <!-- Script for handling the color themes/moods -->
+    <script src="theme.js" defer></script>
+</head>
+<body>
+
+<!-- Color dots that let the user change the look of the site -->
+<header class="landing-header">
+    <div class="nav-mood-controller">
+        <div class="mood-dot" data-color="#FFFFFF" data-name="Normal" onclick="setGlobalMood('#FFFFFF', 'Normal')"></div>
+        <div class="mood-dot" data-color="#a3144e" data-name="Inspired" onclick="setGlobalMood('#a3144e', 'Inspired')"></div>
+        <div class="mood-dot" data-color="#0190ba" data-name="Melancholy" onclick="setGlobalMood('#0190ba', 'Melancholy')"></div>
+        <div class="mood-dot" data-color="#1DB954" data-name="Focused" onclick="setGlobalMood('#1DB954', 'Focused')"></div>
+        <div class="mood-dot" data-color="#efe897" data-name="Calm" onclick="setGlobalMood('#efe897', 'Calm')"></div>
+    </div>
+</header>
+  
+<section id="home" class="home-page">
+    <div id="portal-container">
+
+        <!-- Background video for the landing page -->
+        <div class="video-container">
+            <video autoplay muted loop playsinline class="hero-video">
+                <source src="video/index-bg.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+
+        <!-- Main text and entry button -->
+        <div class="home-screen">
+            <div class="home-content">
+                <h1 class="forming-logo">BETWEEN <br> THE TRACKS</h1>
+                <div class="reveal-group">
+                    <h2 class="home-subtitle">LIFE IS MUSIC</h2>
+                    <p class="home-tagline">A CURATED JOURNEY THROUGH MY MUSIC COLLECTION</p>
+                    
+                    <a href="home.html" id="step-inside-btn" class="enter-button">
+                        <span class="btn-text">STEP INSIDE</span>
+                        <span class="btn-line"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+
+ // MOOD PICKER: When the page opens, this checks if you picked a mood before and applies it.
+window.addEventListener('DOMContentLoaded', () => {
+    const savedName = localStorage.getItem('selectedMoodName') || 'Normal';
+    const savedColor = localStorage.getItem('selectedMoodColor') || '#FFFFFF';
+    
+    // Apply the saved theme colors and names globally
+    setGlobalMood(savedColor, savedName);
+});
+
+// PAGE TRANSITION: This creates a "zoom in" effect when you click the Step Inside button.
+document.getElementById('step-inside-btn').addEventListener('click', function(e) {
+    e.preventDefault(); // Stop the page from switching too fast
+    
+    const targetUrl = this.getAttribute('href');
+    const portal = document.getElementById('portal-container');
+    
+    // Prepare the animation and hide the button
+    portal.style.willChange = 'transform, opacity, scale';
+    this.style.opacity = '0';
+    this.style.pointerEvents = 'none'; 
+    
+    // Trigger the CSS animation
+    portal.classList.add('portal-dive');
+
+    // After half a second, move to the home.html page
+    setTimeout(() => {
+        window.location.href = targetUrl;
+    }, 500); 
+});
+
+</script>
+
+</body>
+</html>
